@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { Todo } from '../../types';
 import { TodoItemProps } from '../../types';
 import styles from './CompletedTodo.module.css';
 
@@ -54,27 +55,62 @@ import styles from './CompletedTodo.module.css';
  * - Keep styles close to components
  */
 export const StyledToDoItem: React.FC<TodoItemProps> = ({ todo }) => {
-  // TODO: Implement the StyledToDoItem component
-  // 
-  // Requirements:
-  // 1. Display the todo title and completion status
-  // 2. Apply different styles for completed vs active todos
-  // 3. Use CSS classes for styling
-  // 4. Make the component visually appealing
-  // 5. Handle different completion states gracefully
-  // 
-  // Example implementation:
-  // const itemClass = `${styles.todoItem} ${todo.completed ? styles.completed : ''}`;
-  //
-  // CSS module classes available (see ./CompletedTodo.module.css):
-  // styles.todoItem { /* base styles */ }
-  // styles.completed { /* completed styles */ }
+    // TODO: Implement the StyledToDoItem component
+    // 
+    // Requirements:
+    // 1. Display the todo title and completion status
+    // 2. Apply different styles for completed vs active todos
+    // 3. Use CSS classes for styling
+    // 4. Make the component visually appealing
+    // 5. Handle different completion states gracefully
+    // 
+    // Example implementation:
+    // const itemClass = `${styles.todoItem} ${todo.completed ? styles.completed : ''}`;
+    //
+    // CSS module classes available (see ./CompletedTodo.module.css):
+    // styles.todoItem { /* base styles */ }
+    // styles.completed { /* completed styles */ }
 
-  return (
-    <div>
-      {/* TODO: Replace this with your implementation */}
-      <h4>Styled ToDo Item Component</h4>
-      <p>Implement conditional styling here</p>
-    </div>
-  );
-}; 
+    const [todoItem, setTodoItem] = useState<Todo>(todo);
+
+    const getCheckboxId = (element: Todo): string => {
+        return `todo-checkbox-id-${element.id}`;
+    }
+
+    const handleCompletion = (todo: Todo) => {
+        setTodoItem((prevTodo) => {
+            return {...prevTodo, completed: !prevTodo.completed};
+        })
+    }
+
+    const getTodoStyle = () => {
+        return {
+            display: 'flex',
+            columnGap: '5px'
+        } as React.CSSProperties;
+    }
+
+    const getTodoCheckboxStyle = () => {
+        return {
+            cursor: 'not-allowed',
+            accentColor: 'gray',
+            opacity: '0.3'
+        } as React.CSSProperties;
+    }
+
+    return (
+        <div key={todoItem.id} style={getTodoStyle()} className={todoItem.completed ? `${styles.todoItem} ${styles.completed}` : styles.todoItem}>
+            <input type="checkbox" id={getCheckboxId(todoItem)} checked={todoItem.completed} style={getTodoCheckboxStyle()} readOnly/>
+            <label htmlFor={getCheckboxId(todoItem)}><span>{todoItem.title}</span> - <span>{todoItem.completed ? '' : 'not '}completed</span></label>
+            {
+                todoItem.completed ? 
+                    <span><button type='button' onClick={() => handleCompletion(todoItem)}>Reopen</button></span>
+                    :
+                    <button type='button' onClick={() => handleCompletion(todoItem)}>Complete</button>
+            }       
+        </div>
+    );
+};
+
+// Run component tests from root
+// npm --prefix React-CSS/react-todo-app test -- components.test.tsx --verbose --watchAll=false

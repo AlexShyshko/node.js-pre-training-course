@@ -1,5 +1,5 @@
 import React from 'react';
-import { TodoListProps } from '../../types';
+import { TodoListProps, Todo } from '../../types';
 
 /**
  * Task 1: ToDoList Component
@@ -25,25 +25,55 @@ import { TodoListProps } from '../../types';
  * The component receives an array of todos as props and renders each one.
  */
 export const ToDoList: React.FC<TodoListProps> = ({ todos }) => {
-  // TODO: Implement the ToDoList component
-  // 
-  // Requirements:
-  // 1. Display a list of todos using the todos prop
-  // 2. Each todo should show its title and completion status
-  // 3. Use proper HTML semantics (ul, li elements)
-  // 4. Handle empty todos array gracefully
-  // 
-  // Example usage:
-  // <ToDoList todos={[
-  //   { id: 1, title: 'Learn React', completed: false },
-  //   { id: 2, title: 'Build Todo App', completed: true }
-  // ]} />
+    // TODO: Implement the ToDoList component
+    // 
+    // Requirements:
+    // 1. Display a list of todos using the todos prop
+    // 2. Each todo should show its title and completion status
+    // 3. Use proper HTML semantics (ul, li elements)
+    // 4. Handle empty todos array gracefully
+    // 
+    // Example usage:
+    // <ToDoList todos={[
+    //   { id: 1, title: 'Learn React', completed: false },
+    //   { id: 2, title: 'Build Todo App', completed: true }
+    // ]} />
 
-  return (
-    <div>
-      {/* TODO: Replace this with your implementation */}
-      <h3>Todo List</h3>
-      <p>Implement the ToDoList component here</p>
-    </div>
-  );
-}; 
+    const getCheckboxId = (element: Todo): string => {
+        return `todo-checkbox-id-${element.id}`;
+    }
+
+    const getTodoStyle = () => {
+        return {
+            display: 'flex',
+            columnGap: '5px'
+        } as React.CSSProperties;
+    }
+
+    const getTodoList = todos.map((todo) => {
+        return <li key={todo.id} style={getTodoStyle()}>
+            <input type="checkbox" id={getCheckboxId(todo)} checked={todo.completed} style={{cursor: 'not-allowed', accentColor: 'gray', opacity: '0.3'}} readOnly/>
+            <label htmlFor={getCheckboxId(todo)}>{todo.title} - {todo.completed ? '' : 'not '}completed</label>
+        </li>
+    });
+
+    const getListStyle = () => {
+        return {
+                listStyle: 'none',
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'flex-start',
+                padding: '0',
+                rowGap: '5px'
+            } as React.CSSProperties;
+    }
+
+    return (
+        <div>
+            <ul style={getListStyle()}>{getTodoList}</ul>
+        </div>
+    );
+};
+
+// Run component tests from root
+// npm --prefix React-CSS/react-todo-app test -- components.test.tsx --verbose --watchAll=false
