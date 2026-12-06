@@ -1,0 +1,9 @@
+Tested on NodeJS 26.13.1
+Run app (FROM ROOT OF "Pre-Internship ToDo Course" REPOSITORY!):
+node Node-Express-Nest/v1/solutions/node/task-05.js
+
+Run tests (FROM ROOT OF "Pre-Internship ToDo Course" REPOSITORY!):
+node Node-Express-Nest/v1/solutions/node/task-05-test.js
+
+Brief description:
+An event-driven REST API server. It extends CRUD todo operations with real-time console logging and daily usage analytics (`/analytics`), and in-memory log of the last 100 server events.

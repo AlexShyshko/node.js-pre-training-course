@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ToDo App - Dancing Disco Kitten</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      background-color: #1a1b2e;
+      font-family: system-ui, -apple-system, sans-serif;
+      color: #ffffff;
+      overflow: hidden;
+    }
+
+    h1 {
+      margin-bottom: 50px;
+      font-size: 1.6rem;
+      letter-spacing: 0.5px;
+      text-shadow: 0 2px 10px rgba(255, 118, 176, 0.5);
+    }
+
+    /* Stage & Disco Spotlight */
+    .stage {
+      position: relative;
+      width: 280px;
+      height: 250px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+    }
+
+    .spotlight {
+      position: absolute;
+      top: -10px;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 107, 157, 0.35) 0%, rgba(26, 27, 46, 0) 70%);
+      animation: discoGlow 1.2s infinite alternate;
+      z-index: 0;
+    }
+
+    @keyframes discoGlow {
+      0% { filter: hue-rotate(0deg); transform: scale(0.95); }
+      100% { filter: hue-rotate(160deg); transform: scale(1.1); }
+    }
+
+    /* Floating Music Notes */
+    .note {
+      position: absolute;
+      font-size: 24px;
+      font-weight: bold;
+      color: #ffd166;
+      opacity: 0;
+      z-index: 4;
+    }
+
+    .note.n1 {
+      left: 20px;
+      top: 40px;
+      animation: floatNote 1.8s ease-out infinite;
+    }
+
+    .note.n2 {
+      right: 20px;
+      top: 20px;
+      color: #06d6a0;
+      animation: floatNote 1.8s ease-out 0.9s infinite;
+    }
+
+    @keyframes floatNote {
+      0% { transform: translateY(10px) rotate(-10deg) scale(0.8); opacity: 0; }
+      30% { opacity: 1; }
+      100% { transform: translateY(-45px) rotate(18deg) scale(1.2); opacity: 0; }
+    }
+
+    /* Dancing Kitten Container */
+    .kitten {
+      position: relative;
+      width: 150px;
+      height: 185px;
+      transform-origin: bottom center;
+      animation: bodyGroove 0.6s ease-in-out infinite alternate;
+      z-index: 2;
+    }
+
+    @keyframes bodyGroove {
+      0% { transform: translateY(0) rotate(-6deg) scaleY(1); }
+      50% { transform: translateY(-16px) rotate(0deg) scaleY(1.04); }
+      100% { transform: translateY(0) rotate(6deg) scaleY(0.96); }
+    }
+
+    /* Head Bop */
+    .head-group {
+      position: absolute;
+      top: 0;
+      left: 15px;
+      width: 120px;
+      height: 110px;
+      transform-origin: bottom center;
+      animation: headBob 0.6s ease-in-out infinite alternate;
+      z-index: 3;
+    }
+
+    @keyframes headBob {
+      0% { transform: rotate(8deg) translateY(2px); }
+      100% { transform: rotate(-8deg) translateY(-2px); }
+    }
+
+    /* Ears */
+    .ear {
+      position: absolute;
+      top: 0;
+      width: 0;
+      height: 0;
+      border-left: 22px solid transparent;
+      border-right: 22px solid transparent;
+      border-bottom: 42px solid #ff9f1c;
+    }
+
+    .ear::after {
+      content: "";
+      position: absolute;
+      top: 13px;
+      left: -12px;
+      border-left: 12px solid transparent;
+      border-right: 12px solid transparent;
+      border-bottom: 24px solid #ffbf69;
+    }
+
+    .ear.left {
+      left: 8px;
+      transform: rotate(-20deg);
+      animation: earFlapLeft 0.3s infinite alternate;
+    }
+
+    .ear.right {
+      right: 8px;
+      transform: rotate(20deg);
+      animation: earFlapRight 0.3s infinite alternate;
+    }
+
+    @keyframes earFlapLeft {
+      0% { transform: rotate(-16deg); }
+      100% { transform: rotate(-28deg); }
+    }
+
+    @keyframes earFlapRight {
+      0% { transform: rotate(16deg); }
+      100% { transform: rotate(28deg); }
+    }
+
+    /* Face */
+    .head {
+      position: absolute;
+      top: 22px;
+      left: 5px;
+      width: 110px;
+      height: 88px;
+      background-color: #ff9f1c;
+      border-radius: 50% 50% 45% 45%;
+    }
+
+    /* Funny Googly-Style Dancing Eyes */
+    .eye {
+      position: absolute;
+      top: 28px;
+      width: 22px;
+      height: 22px;
+      background-color: #ffffff;
+      border-radius: 50%;
+    }
+
+    .eye::after {
+      content: "";
+      position: absolute;
+      top: 5px;
+      left: 6px;
+      width: 10px;
+      height: 10px;
+      background-color: #111;
+      border-radius: 50%;
+      animation: lookAround 0.6s infinite alternate;
+    }
+
+    .eye.left { left: 20px; }
+    .eye.right { right: 20px; }
+
+    @keyframes lookAround {
+      0% { transform: translate(-3px, -1px); }
+      100% { transform: translate(3px, 1px); }
+    }
+
+    /* Rosy Cheeks */
+    .cheek {
+      position: absolute;
+      top: 52px;
+      width: 16px;
+      height: 10px;
+      background-color: #ff5d8f;
+      border-radius: 50%;
+      opacity: 0.7;
+    }
+
+    .cheek.left { left: 14px; }
+    .cheek.right { right: 14px; }
+
+    /* Nose & Singing/Meowing Mouth */
+    .nose {
+      position: absolute;
+      top: 50px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 12px;
+      height: 8px;
+      background-color: #ff5d8f;
+      border-radius: 50%;
+    }
+
+    .mouth {
+      position: absolute;
+      top: 60px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 18px;
+      height: 14px;
+      background-color: #d90429;
+      border-radius: 4px 4px 12px 12px;
+      animation: meowSing 0.6s ease-in-out infinite alternate;
+    }
+
+    @keyframes meowSing {
+      0% { height: 6px; width: 14px; }
+      100% { height: 16px; width: 20px; }
+    }
+
+    /* Whiskers */
+    .whisker {
+      position: absolute;
+      top: 54px;
+      width: 26px;
+      height: 2px;
+      background-color: #fff3b0;
+    }
+
+    .whisker.l1 { left: -8px; transform: rotate(12deg); }
+    .whisker.l2 { left: -8px; top: 61px; transform: rotate(-10deg); }
+    .whisker.r1 { right: -8px; transform: rotate(-12deg); }
+    .whisker.r2 { right: -8px; top: 61px; transform: rotate(10deg); }
+
+    /* Torso & Belly */
+    .body {
+      position: absolute;
+      bottom: 18px;
+      left: 35px;
+      width: 80px;
+      height: 76px;
+      background-color: #ff9f1c;
+      border-radius: 45% 45% 35% 35%;
+      z-index: 2;
+    }
+
+    .belly {
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 48px;
+      height: 48px;
+      background-color: #ffecd1;
+      border-radius: 50%;
+    }
+
+    /* Waving Disco Arms */
+    .arm {
+      position: absolute;
+      top: 98px;
+      width: 20px;
+      height: 46px;
+      background-color: #ff9f1c;
+      border-radius: 12px;
+      z-index: 1;
+    }
+
+    .arm::after {
+      content: "";
+      position: absolute;
+      top: -2px;
+      left: 0;
+      width: 20px;
+      height: 14px;
+      background-color: #ffffff;
+      border-radius: 50%;
+    }
+
+    .arm.left {
+      left: 22px;
+      transform-origin: bottom right;
+      animation: waveLeft 0.6s ease-in-out infinite alternate;
+    }
+
+    .arm.right {
+      right: 22px;
+      transform-origin: bottom left;
+      animation: waveRight 0.6s ease-in-out infinite alternate;
+    }
+
+    @keyframes waveLeft {
+      0% { transform: rotate(-25deg); }
+      100% { transform: rotate(-75deg); }
+    }
+
+    @keyframes waveRight {
+      0% { transform: rotate(75deg); }
+      100% { transform: rotate(25deg); }
+    }
+
+    /* Tapping Feet */
+    .foot {
+      position: absolute;
+      bottom: 0;
+      width: 26px;
+      height: 22px;
+      background-color: #ffffff;
+      border-radius: 14px 14px 6px 6px;
+      z-index: 3;
+    }
+
+    .foot.left {
+      left: 40px;
+      animation: stepLeft 0.6s ease-in-out infinite alternate;
+    }
+
+    .foot.right {
+      right: 40px;
+      animation: stepRight 0.6s ease-in-out infinite alternate;
+    }
+
+    @keyframes stepLeft {
+      0% { transform: translateY(0) rotate(-5deg); }
+      100% { transform: translateY(-10px) rotate(12deg); }
+    }
+
+    @keyframes stepRight {
+      0% { transform: translateY(-10px) rotate(-12deg); }
+      100% { transform: translateY(0) rotate(5deg); }
+    }
+
+    /* Crazy Wagging Tail */
+    .tail {
+      position: absolute;
+      bottom: 32px;
+      right: 8px;
+      width: 60px;
+      height: 14px;
+      background-color: #ff9f1c;
+      border-radius: 12px;
+      transform-origin: left center;
+      animation: crazyTail 0.3s ease-in-out infinite alternate;
+      z-index: 0;
+    }
+
+    @keyframes crazyTail {
+      0% { transform: rotate(-35deg); }
+      100% { transform: rotate(45deg); }
+    }
+
+    /* Floor Shadow */
+    .shadow {
+      position: absolute;
+      bottom: -8px;
+      width: 130px;
+      height: 16px;
+      background-color: rgba(0, 0, 0, 0.4);
+      border-radius: 50%;
+      animation: floorShadow 0.6s ease-in-out infinite alternate;
+    }
+
+    @keyframes floorShadow {
+      0% { transform: scale(1); }
+      50% { transform: scale(0.75); }
+      100% { transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <h1>Disco Kitten Loves Static Routes!</h1>
+  <div class="stage">
+    <div class="spotlight"></div>
+    <div class="note n1">&#9835;</div>
+    <div class="note n2">&#9834;</div>
+    <div class="shadow"></div>
+
+    <div class="kitten">
+      <div class="head-group">
+        <div class="ear left"></div>
+        <div class="ear right"></div>
+        <div class="head">
+          <div class="eye left"></div>
+          <div class="eye right"></div>
+          <div class="cheek left"></div>
+          <div class="cheek right"></div>
+          <div class="nose"></div>
+          <div class="mouth"></div>
+          <div class="whisker l1"></div>
+          <div class="whisker l2"></div>
+          <div class="whisker r1"></div>
+          <div class="whisker r2"></div>
+        </div>
+      </div>
+
+      <div class="arm left"></div>
+      <div class="arm right"></div>
+      <div class="body">
+        <div class="belly"></div>
+      </div>

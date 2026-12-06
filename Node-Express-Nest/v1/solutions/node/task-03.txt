@@ -1,0 +1,19 @@
+Tested on NodeJS 26.13.1
+Run app (FROM ROOT OF "Pre-Internship ToDo Course" REPOSITORY!):
+node Node-Express-Nest/v1/solutions/node/task-03.js
+
+Run tests (FROM ROOT OF "Pre-Internship ToDo Course" REPOSITORY!):
+node Node-Express-Nest/v1/solutions/node/task-03-test.js
+
+Brief description:
+- Event Loop Analysis & Prediction (analyzeEventLoop, predictExecutionOrder):
+Maps all Node.js event loop phases (Timers, Pending Callbacks, Idle/Prepare, Poll, Check, Close Callbacks), explains microtask vs. macrotask priority, and predicts execution sequences for synchronous, timer, microtask, and I/O snippets.
+
+- Async Refactoring & Debugging (fixRaceCondition, fixCallbackHell, fixMixedAsync):
+Eliminates file-processing race conditions via Promise.all, converts deeply nested JSON file callbacks into flat async/await with ENOENT fallbacks, and unifies mixed callback/promise chains under consistent async/await error handling.
+
+- Live Event Loop Demo & Phase Logger (demonstrateEventLoop, logWithPhase):
+Simulates every event loop phase in real time using timers, process.nextTick, queueMicrotask, fs.readFile, setImmediate, and net TCP sockets, formatting output with ISO timestamps and phase-specific ANSI colors.
+
+- Sample Test Data Generator (createTestFiles):
+Concurrently writes sample JSON user profiles and text input files to disk for debugging and test suite execution.

@@ -1,0 +1,9 @@
+Tested on NodeJS 26.13.1
+Run app (FROM ROOT OF "Pre-Internship ToDo Course" REPOSITORY!):
+node Node-Express-Nest/v1/solutions/node/task-04.js
+
+Run tests (FROM ROOT OF "Pre-Internship ToDo Course" REPOSITORY!):
+node Node-Express-Nest/v1/solutions/node/task-04-test.js
+
+Brief description:
+API built with NodeJS native http module and in-memory storage. It supports CRUD operations (GET, POST, PUT, DELETE), query filtering, input validation and error handling. The server starts on port 3000.

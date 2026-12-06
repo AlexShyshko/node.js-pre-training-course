@@ -389,7 +389,9 @@ alice brown,alice.brown@company.org,9876543210,1988/07/04,houston`;
     createSampleData();
 
     // Check if data directory exists
-    const dataDir = path.join(process.cwd(), "data");
+    // const dataDir = path.join(process.cwd(), "data");
+    // TO RUN FROM ROOT OF "Pre-Internship ToDo Course" REPOSITORY!
+    const dataDir = path.resolve(__dirname, 'data');
     if (!fs.existsSync(dataDir)) {
       throw new Error("Data directory should be created");
     }

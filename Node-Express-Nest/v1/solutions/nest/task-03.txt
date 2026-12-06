@@ -1,0 +1,16 @@
+Tested on NodeJS 26.13.1
+Run app (FROM ROOT OF "Pre-Internship ToDo Course" REPOSITORY!):
+npm --prefix Node-Express-Nest/v1/solutions/nest/app start
+
+Run tests (FROM ROOT OF "Pre-Internship ToDo Course" REPOSITORY!):
+npm --prefix Node-Express-Nest/v1/solutions/nest/app run test:3
+
+Brief description:
+- API key guard (ApiKeyGuard):
+Checks the x-api-key request header and blocks unauthorized requests with a ForbiddenException.
+- Execution order interceptor (ExecutionOrderInterceptor):
+Logs execution stages before and after the route handle. Attaches execution order array to the response body.
+- Positive integer pipe (PositiveIntPipe):
+Validates and converts route parameters into positive integers. Throws a BadRequestException for invalid values.
+- Lifecycle controller (GET /lifecycle/items/:id):
+Demonstrates the NestJS request lifecycle order by combining the guard, interceptor, pipe, and route handler.

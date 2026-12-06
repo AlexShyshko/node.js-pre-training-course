@@ -1,0 +1,15 @@
+{
+  "name": "app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Learning Express application",
+  "type": "module",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "start:todo": "node app-todo.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}

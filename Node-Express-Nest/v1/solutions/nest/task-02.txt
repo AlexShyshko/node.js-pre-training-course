@@ -1,0 +1,14 @@
+Tested on NodeJS 26.13.1
+Run app (FROM ROOT OF "Pre-Internship ToDo Course" REPOSITORY!):
+npm --prefix Node-Express-Nest/v1/solutions/nest/app start
+
+Run tests (FROM ROOT OF "Pre-Internship ToDo Course" REPOSITORY!):
+npm --prefix Node-Express-Nest/v1/solutions/nest/app run test:2
+
+Brief description:
+- User service (UserService):
+Stores mock user data and retrieves users by ID while logging lookup actions.
+- Audit service (AuditService):
+Uses UserService to check user lookups, records audit entries, and returns saved logs.
+- Audit controller (GET /audit/users/:id):
+Exposes an endpoint that accepts a user ID parameter and returns the lookup result with its audit entry.

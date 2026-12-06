@@ -1,0 +1,16 @@
+Tested on NodeJS 26.13.1
+Run app (FROM ROOT OF "Pre-Internship ToDo Course" REPOSITORY!):
+npm --prefix Node-Express-Nest/v1/solutions/nest/app start
+
+Run tests (FROM ROOT OF "Pre-Internship ToDo Course" REPOSITORY!):
+npm --prefix Node-Express-Nest/v1/solutions/nest/app run test:5
+
+Brief description:
+- DB entity and response DTO (TodoEntity, TodoResponseDto):
+Defines the DB table structure and separates it from the public API response structure.
+- Entity mapper (TodoMapper):
+Converts incoming DTOs into DB entities and converts DB data into clean response objects.
+- ORM service (TodoOrmService):
+Uses a TypeORM repository to query, insert, update, and delete todo records in the DB.
+- ORM controller (GET /db-todos, GET /db-todos/:id, POST /db-todos, PUT /db-todos/:id, DELETE /db-todos/:id):
+Exposes CRUD endpoints with parameter parsing and body validation.

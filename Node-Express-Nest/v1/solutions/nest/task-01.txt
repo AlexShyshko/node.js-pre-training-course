@@ -1,0 +1,14 @@
+Tested on NodeJS 26.13.1
+Run app (FROM ROOT OF "Pre-Internship ToDo Course" REPOSITORY!):
+npm --prefix Node-Express-Nest/v1/solutions/nest/app start
+
+Run tests (FROM ROOT OF "Pre-Internship ToDo Course" REPOSITORY!):
+npm --prefix Node-Express-Nest/v1/solutions/nest/app run test:1
+
+Brief description:
+- Logger module (LoggerService, LoggerModule):
+Provides and exports a logging service that prints formatted messages.
+- Math service (MathService):
+Performs add and multiply operations and logs each calculation.
+- Math controller (GET /math/add, GET /math/multiply):
+Exposes endpoints that read query parameters and return the result as JSON.

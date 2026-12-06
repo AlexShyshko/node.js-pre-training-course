@@ -1,28 +1,36 @@
-import { Controller, Get, Post, Body, Param, Query } from '@nestjs/common';
+import { Controller, Get, Post, Patch, Body, Param, Query } from "@nestjs/common";
+import { TodoService } from "./todo.service";
+import { SearchTodoQuery } from './todo.service';
 
-@Controller('todos')
+@Controller("todos")
 export class TodoController {
-  @Get()
-  getAll() {
-    // TODO: implement
-    return [];
-  }
+    constructor(private readonly todoService: TodoService) {}
 
-  @Post()
-  create(@Body() body: any) {
-    // TODO: implement
-    return body;
-  }
+    @Get()
+    getAll() {
+        // TODO: implement
+        return this.todoService.getAll();
+    }
 
-  @Get(':id')
-  getById(@Param('id') id: string) {
-    // TODO: implement
-    return {};
-  }
+    @Post()
+    create(@Body() body: {title: string}) {
+        // TODO: implement
+        return this.todoService.add(body.title);
+    }
 
-  @Get('search')
-  search(@Query() query: any) {
-    // TODO: implement
-    return [];
-  }
-} 
+    @Patch(":id/complete")
+    markAsCompleted(@Param("id") id: string) {
+        return this.todoService.markAsCompleted(Number(id));
+    }
+
+    @Get("search")
+    search(@Query() query: SearchTodoQuery) {
+        return this.todoService.search(query);
+    }
+
+    @Get(":id")
+    getById(@Param("id") id: string) {
+        // TODO: implement
+        return this.todoService.get(Number(id));
+    }
+}

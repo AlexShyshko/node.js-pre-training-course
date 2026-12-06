@@ -1,0 +1,10 @@
+Tested on NodeJS 26.13.1
+Run app (FROM ROOT OF "Pre-Internship ToDo Course" REPOSITORY!):
+node Node-Express-Nest/v1/solutions/express/task-03.js
+
+Run tests (FROM ROOT OF "Pre-Internship ToDo Course" REPOSITORY!):
+node Node-Express-Nest/v1/solutions/express/task-03-test.js
+
+Brief description:
+- Error Throwing (GET /users/:id):
+Aggregating validation messages onto an `Error` instance (`status: 400`, `errors`) and throwing it for downstream error handling.

@@ -1,0 +1,16 @@
+Tested on NodeJS 26.13.1
+Run app (FROM ROOT OF "Pre-Internship ToDo Course" REPOSITORY!):
+node Node-Express-Nest/v1/solutions/express/task-04.js
+
+Run tests (FROM ROOT OF "Pre-Internship ToDo Course" REPOSITORY!):
+node Node-Express-Nest/v1/solutions/express/task-04-test.js
+
+Brief description:
+- Express ToDo REST API (GET /todos, GET /todos/:id, POST /todos, PUT /todos/:id, DELETE /todos/:id):
+Delegates CRUD operations to the shared service imported from the Node phase
+
+- Request Validation Middleware (validateTodoMiddleware):
+Parses payload, validates data. Returns 400 response with errors array on failure.
+
+- Server Lifecycle Management (app.start, app.stop):
+Initializes a service instance on startup and wraps Express server startup and shutdown in Promises.

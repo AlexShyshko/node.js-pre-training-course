@@ -1,0 +1,19 @@
+Tested on NodeJS 26.13.1
+Run app (FROM ROOT OF "Pre-Internship ToDo Course" REPOSITORY!):
+node Node-Express-Nest/v1/solutions/node/task-02.js
+
+Run tests (FROM ROOT OF "Pre-Internship ToDo Course" REPOSITORY!):
+node Node-Express-Nest/v1/solutions/node/task-02-test.js
+
+Brief description:
+- CSVParser (Transform stream):
+Reads and validates CSV file, emits structured record objects.
+
+- DataTransformer (Transform stream):
+Processes each record object using helper functions (capitalizeName, normalizeEmail, formatPhone, standardizeDate) to unify an output file.
+
+- CSVWriter (Transform stream):
+Writes transformed strings in a CSV file, handling special characters in rows.
+
+- Sample Data & Pipeline (createSampleData, processCSVFile):
+Generates sample input CSV data, connects Read Stream + custom Transform Streams + Write Stream via pipeline, writes in output CSV. Handles file and parsing errors with output cleanup.

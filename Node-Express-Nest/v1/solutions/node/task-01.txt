@@ -1,0 +1,19 @@
+Tested on NodeJS 26.13.1
+Run app (FROM ROOT OF "Pre-Internship ToDo Course" REPOSITORY!):
+node Node-Express-Nest/v1/solutions/node/task-01.js
+
+Run tests (FROM ROOT OF "Pre-Internship ToDo Course" REPOSITORY!):
+node Node-Express-Nest/v1/solutions/node/task-01-test.js
+
+Brief description:
+- Publish-Subscription event routing (sendMessage, subscribeToMessages, subscribeToType):
+Creates structured message objects (id, type, content, timestamp, sender) and broadcasts them to global ('message') and type-specific listeners without duplicate firing.
+
+- In-memory messages history (getMessageHistory, clearHistory):
+Maintains an in-memory message log capped at 100 entries (MessageSystem.logSizeRestriction), automatically evicting the oldest message when full.
+
+- User Presence(addUser, removeUser, getActiveUsers):
+Tracks unique active users with a Set, emits 'user-joined' and 'user-left' events on state changes.
+
+- Stats (getStats):
+Provides messages and users count, aggregates message counts by type.

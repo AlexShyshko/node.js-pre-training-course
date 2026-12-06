@@ -1,0 +1,16 @@
+Tested on NodeJS 26.13.1
+Run app (FROM ROOT OF "Pre-Internship ToDo Course" REPOSITORY!):
+node Node-Express-Nest/v1/solutions/express/task-01.js
+
+Run tests (FROM ROOT OF "Pre-Internship ToDo Course" REPOSITORY!):
+node Node-Express-Nest/v1/solutions/express/task-01-test.js
+
+Brief description:
+- Middleware Execution Chain (loggerMiddleware, timerMiddleware, customHeaderInjectorMiddleware):
+Processes requests sequentially, logging HTTP method and URL, tracking execution duration and injecting a unique "X-Request-Id" header.
+
+- Execution Order Tracking (GET /inspect-middlewares):
+Records the middleware execution sequence returns the recorded order as JSON.
+
+- Server Lifecycle Management (app.start, app.stop):
+Wraps Express server initialization and shutdown in Promises for asynchronous control and testing (defaults to port 3000).

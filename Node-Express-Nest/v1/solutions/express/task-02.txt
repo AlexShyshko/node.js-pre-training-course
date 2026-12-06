@@ -1,0 +1,16 @@
+Tested on NodeJS 26.13.1
+Run app (FROM ROOT OF "Pre-Internship ToDo Course" REPOSITORY!):
+node Node-Express-Nest/v1/solutions/express/task-02.js
+
+Run tests (FROM ROOT OF "Pre-Internship ToDo Course" REPOSITORY!):
+node Node-Express-Nest/v1/solutions/express/task-02-test.js
+
+Brief description:
+- App Extension:
+Extends the Express app instance from task 1, inheriting its middleware chain, existing routes, and server lifecycle methods.
+
+- User Status Endpoint (GET /users/:id):
+Extracts URL parameters, returning status message.
+
+- Input Validation:
+Validates path and query parameters.

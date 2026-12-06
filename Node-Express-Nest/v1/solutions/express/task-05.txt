@@ -1,0 +1,16 @@
+Tested on NodeJS 26.13.1
+Run app (FROM ROOT OF "Pre-Internship ToDo Course" REPOSITORY!):
+node Node-Express-Nest/v1/solutions/express/task-05.js
+
+Run tests (FROM ROOT OF "Pre-Internship ToDo Course" REPOSITORY!):
+node Node-Express-Nest/v1/solutions/express/task-05-test.js
+
+Brief description:
+- App extension:
+Extends ToDo REST API from task 4, prepending the metrics middleware so all incoming requests are tracked.
+
+- Metrics middleware (requestLoggerAndMetricsMiddleware):
+Aggregates and logs total requests, response times, and counts by method and status code.
+
+- Endpoints (GET /metrics, GET /analytics, GET /events):
+Exposes HTTP request metrics (/metrics), along with service domain statistics (`/analytics`) and recent events (`/events`).

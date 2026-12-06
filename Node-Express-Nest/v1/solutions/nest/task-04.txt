@@ -1,0 +1,12 @@
+Tested on NodeJS 26.13.1
+Run app (FROM ROOT OF "Pre-Internship ToDo Course" REPOSITORY!):
+npm --prefix Node-Express-Nest/v1/solutions/nest/app start
+
+Run tests (FROM ROOT OF "Pre-Internship ToDo Course" REPOSITORY!):
+npm --prefix Node-Express-Nest/v1/solutions/nest/app run test:4
+
+Brief description:
+• Todo service (TodoService):
+Manages an in-memory list of todo items.
+• Todo controller (GET /todos, GET /todos/:id, POST /todos, PUT /todos/:id, DELETE /todos/:id):
+Exposes CRUD endpoints with parameter parsing and body validation pipes.
