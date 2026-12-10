@@ -1,0 +1,82 @@
+- Seed user first
+INSERT INTO
+	USERS (USERNAME, FIRST_NAME, LAST_NAME)
+VALUES
+	('john_doe', 'john', 'doe')
+RETURNING
+	ID;
+
+- Check record
+SELECT * FROM users;
+
+- Seed todo
+INSERT INTO
+	TODOS (TITLE, DESCRIPTION, STATUS, USER_ID)
+VALUES
+	(
+		'Wash dishes',
+		'There is a mountain of dirty dishes in my kitchen!',
+		'active',
+		1
+	);
+
+INSERT INTO
+	TODOS
+VALUES
+	(
+		DEFAULT,
+		'Buy bananas',
+		DEFAULT,
+		DEFAULT,
+		DEFAULT,
+		1
+	);
+
+INSERT INTO
+	TODOS
+VALUES
+	(
+		DEFAULT,
+		'Feed the parrot',
+		'Pirat''s bird likes fresh bananas',
+		DEFAULT,
+		DEFAULT,
+		1
+	);
+
+- Check record
+SELECT * FROM todos;
+
+- Update todo status
+UPDATE TODOS
+SET
+	STATUS = 'completed'
+WHERE
+	ID = 1;
+
+- Check update
+SELECT
+	*
+FROM
+	TODOS
+WHERE
+	ID = 1
+	AND STATUS = 'completed';
+
+- Delete todo
+DELETE FROM TODOS
+WHERE
+	ID = 1
+	OR ID = 2;
+
+- Check deletion
+SELECT
+	*
+FROM
+	TODOS
+WHERE
+	ID = 1
+	OR ID = 2;
+
+- Reset ID to 1
+ALTER SEQUENCE todos_id_seq RESTART WITH 1;

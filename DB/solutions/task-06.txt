@@ -1,0 +1,26 @@
+- Query before indexation
+EXPLAIN
+ANALYZE
+SELECT
+	*
+FROM
+	TODOS
+WHERE
+	STATUS = 'active';
+-- "Planning Time: 0.133 ms"
+-- "Execution Time: 0.060 ms"
+
+- Add index
+CREATE INDEX ON TODOS (STATUS);
+
+- Query after indexation
+EXPLAIN
+ANALYZE
+SELECT
+	*
+FROM
+	TODOS
+WHERE
+	STATUS = 'active';
+-- "Planning Time: 0.116 ms"
+-- "Execution Time: 0.044 ms"

@@ -1,0 +1,31 @@
+{
+    "name": "typeorm",
+    "version": "1.0.0",
+    "type": "module",
+    "main": "index.js",
+    "scripts": {
+        "redis:start": "wsl.exe -d Ubuntu -u root -- service redis-server start",
+        "redis:stop": "wsl.exe -d Ubuntu -u root -- service redis-server stop",
+        "redis:ping": "wsl.exe -d Ubuntu -- redis-cli ping",
+        "start": "tsx --env-file=.env src/index.ts",
+        "typeorm": "tsx --env-file=.env ./node_modules/typeorm/cli.js -d src/data-source.ts",
+        "migration:generate": "npm run typeorm -- migration:generate src/migrations/InitialSchema",
+        "migration:run": "npm run typeorm -- migration:run",
+        "migration:revert": "npm run typeorm -- migration:revert",
+        "seed": "tsx --env-file=.env src/seed.ts",
+        "crud-demo": "tsx --env-file=.env src/crud/crud-demo.ts"
+    },
+    "dependencies": {
+        "pg": "^8.23.1",
+        "redis": "^6.4.0",
+        "reflect-metadata": "^0.2.2",
+        "typeorm": "1.1.4"
+    },
+    "devDependencies": {
+        "@types/node": "^26.6.11",
+        "@types/pg": "^8.23.1",
+        "ts-node": "^10.9.2",
+        "tsx": "^4.23.15",
+        "typescript": "^5.9.3"
+    }
+}

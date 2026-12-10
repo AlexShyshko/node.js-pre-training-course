@@ -1,0 +1,24 @@
+- Todo count by status
+SELECT status, COUNT(status) AS todo_count
+FROM todos
+GROUP BY status;
+
+- Todo count by user
+SELECT
+	USERS.ID AS USER_ID,
+	USERS.NAME AS USER_NAME,
+	USERS.EMAIL AS USER_EMAIL,
+	COUNT(TODOS.ID) AS USER_TODO_COUNT
+FROM
+	USERS
+	LEFT JOIN TODOS ON TODOS.USER_ID = USERS.ID
+GROUP BY
+	USERS.ID
+ORDER BY
+	USER_TODO_COUNT DESC;
+
+- Users with no todos
+SELECT users.*
+FROM users
+LEFT JOIN todos ON todos.user_id = users.id
+WHERE todos.id IS NULL;

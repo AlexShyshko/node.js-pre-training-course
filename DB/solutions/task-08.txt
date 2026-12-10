@@ -1,0 +1,5 @@
+- Add TypeORM CRUD methods (crud.ts)
+
+- Add CRUD demo module (crud-demo.ts)
+
+- Run CRUD demo (read TypeORM\README.md)

@@ -1,0 +1,25 @@
+- Install WSL (Windows Subsystem for Linux)
+wsl --install
+
+- Packages update
+sudo apt update
+
+- Install Redis
+sudo apt install -y redis-server
+
+- Start Redis
+sudo service redis-server start
+
+- Check Redis
+redis-cli ping
+
+- Install Redis client
+npm install redis
+
+- Add Data source modules (data-source.ts, audit-log.ts, todo.ts, user.ts)
+
+- Add CRUD API module (crud.ts)
+
+- Add Redis module (redis.ts)
+
+- Expand CRUD API module with Redis (crud.ts)

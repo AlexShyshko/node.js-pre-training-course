@@ -1,0 +1,19 @@
+{
+    "compilerOptions": {
+        "lib": ["ES2022"],
+        "target": "ES2022",
+        "module": "CommonJS",
+        "moduleResolution": "bundler",
+        "types": ["node"],
+        "emitDecoratorMetadata": true,
+        "experimentalDecorators": true,
+        "sourceMap": true,
+        "esModuleInterop": true,
+        "skipLibCheck": true,
+        "allowJs": true,
+        "checkJs": false,
+        "noEmit": true,
+        "useDefineForClassFields": false
+    },
+    "include": ["src/**/*"]
+}

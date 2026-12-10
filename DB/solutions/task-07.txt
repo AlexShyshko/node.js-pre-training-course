@@ -1,0 +1,28 @@
+- Clear DB
+DROP TYPE PUBLIC.TODO_STATUS CASCADE;
+DROP TABLE PUBLIC.TODOS CASCADE;
+DROP TABLE PUBLIC.USERS CASCADE;
+
+- Install TypeORM
+npm install typeorm pg reflect-metadata
+npm install -D tsx @types/pg @types/node
+
+- Init TypeORM project
+npm run typeorm -- init --database postgres
+
+- Set connection configuration (.env, data-source.ts)
+
+- Set DB entities (user.ts, todo.ts)
+
+- Generate migration
+npm run migration:generate
+
+- Execute migration
+npm run migration:run
+
+- Set DB data (seed.ts)
+
+- Seed DB
+npm run seed
+
+- Run app (read TypeORM\README.md)

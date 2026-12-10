@@ -1,0 +1,57 @@
+Instruction for Windows10:
+
+- Check available versions
+winget.exe search PostgreSQL.PostgreSQL
+
+- Install PostgreSQL + pgAdmin
+winget.exe install -e --id PostgreSQL.PostgreSQL.18 --override "--mode unattended --superpassword ***** --serverport 12345"
+
+- Add PostgreSQL to PATH and reload bash
+echo 'export PATH="$PATH:/c/Program Files/PostgreSQL/18/bin"' >> ~/.bashrc && source ~/.bashrc
+
+- Enter PostgreSQL as superuser
+PGPASSWORD='*****' psql -U postgres -h 127.0.0.1 -p 12345
+
+- Create DB
+CREATE DATABASE todo_app;
+
+- Show DB list
+\l
+
+- Enter DB
+\c todo_app
+
+- Create table
+CREATE TABLE USERS (
+	ID SERIAL PRIMARY KEY,
+	USERNAME VARCHAR(128) NOT NULL UNIQUE,
+	FIRST_NAME VARCHAR(128) NOT NULL,
+	LAST_NAME VARCHAR(128) NOT NULL
+);
+
+- Show table
+\d users
+
+- Create type
+CREATE TYPE TODO_STATUS AS ENUM('active', 'completed');
+
+-Show type
+\dT+ todo_status
+
+- Create table
+CREATE TABLE TODOS (
+	ID SERIAL PRIMARY KEY,
+	TITLE VARCHAR(64) NOT NULL,
+	DESCRIPTION TEXT DEFAULT '',
+	STATUS TODO_STATUS NOT NULL DEFAULT 'active',
+	CREATED_AT TIMESTAMP NOT NULL DEFAULT NOW(),
+	USER_ID SERIAL NOT NULL REFERENCES USERS (ID) ON DELETE RESTRICT
+);
+
+- Show table
+\d todos
+
+pgAdmin 4 Query Tool commands:
+F5 - execute script
+CTRL+K - format query
+CTRL+SPACE - autocomlete

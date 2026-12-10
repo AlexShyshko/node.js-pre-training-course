@@ -1,0 +1,40 @@
+- Get all active todos
+SELECT
+	*
+FROM
+	TODOS
+WHERE
+	STATUS = 'active';
+
+- Get all completed todos
+SELECT
+	*
+FROM
+	TODOS
+WHERE
+	STATUS = 'completed';
+
+- Get todos by created date ascending
+SELECT
+	*
+FROM
+	TODOS
+ORDER BY
+	CREATED_AT ASC;
+
+- Get todos by created date descending
+SELECT
+	*
+FROM
+	TODOS
+ORDER BY
+	CREATED_AT DESC;
+
+- Search by keyword
+SELECT
+	*
+FROM
+	TODOS
+WHERE
+	TITLE ILIKE '%DISHES%'
+	OR DESCRIPTION ILIKE '%dishes%';
