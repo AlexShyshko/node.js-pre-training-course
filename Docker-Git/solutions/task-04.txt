@@ -1,0 +1,49 @@
+- Create and switch to branch
+git checkout -b feature/update-readme-v1
+
+- Stage file
+git add README.md
+
+- Commit file
+git commit -m "Update README.md v1"
+
+- Switch to branch
+git checkout master
+
+- Create and switch to branch
+git checkout -b feature/update-readme-v2
+
+- Stage file
+git add README.md
+
+- Commit file
+git commit -m "Update README.md v2"
+
+- Switch to branch
+git checkout master
+
+- Merge branch
+git merge feature/update-readme-v1
+
+- Try to merge branch
+git merge feature/update-readme-v2
+Auto-merging README.md
+CONFLICT (content): Merge conflict in README.md
+Automatic merge failed; fix conflicts and then commit the result.
+
+- Stage file
+git add README.md
+
+- Commit file
+git commit -m "Merge README.md v1 + v2"
+
+- Commit history
+git log --graph --oneline
+*   c17721a (HEAD -> master) Merge README.md v1 + v2
+|\  
+| * e45d8a8 (feature/update-readme-v2) Update README.md v2
+* | d22da24 (feature/update-readme-v1) Update README.md v1
+|/  
+* 9b20aa2 Add scripts
+* dfe4a28 Add README.md package.json
+* 84a3e75 Add .gitignore

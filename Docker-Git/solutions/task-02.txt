@@ -1,0 +1,46 @@
+- Create and switch to branch
+git checkout -b feature/add-scripts
+
+- Stage file
+git add package.json
+
+- Commit file
+git commit -m "Add scripts"
+
+- Switch to branch
+git checkout master
+
+- Create branch
+git branch feature/add-dependencies
+
+- Switch to branch
+git checkout feature/add-dependencies
+
+- Install dependency
+npm install --save-dev nodemon
+
+- Stage files
+git add package.json package-lock.json
+
+- Commit files
+git commit -m "Add dependencies"
+
+- Switch to branch
+git checkout master
+
+- Merge branch
+git merge feature/add-scripts
+
+- Delete branch
+git branch -d feature/add-scripts
+
+- Show branch list
+git branch -a
+  feature/add-dependencies
+* master
+
+- Commit history
+git log --graph --oneline
+9b20aa2 (HEAD -> master) Add scripts
+dfe4a28 Add README.md package.json
+84a3e75 Add .gitignore

@@ -1,0 +1,10 @@
+{
+    "name": "my-first-repo",
+    "version": "1.0.0",
+    "description": "Application for Tasks 01, 02, 04, 06, 08",
+    "scripts": {
+        "start": "node app/index.js",
+        "test": "node --test app/index.test.js",
+        "dev": "nodemon app/index.js"
+    }
+}

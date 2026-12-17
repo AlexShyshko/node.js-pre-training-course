@@ -1,0 +1,31 @@
+- Make directory
+mkdir my-first-repo
+
+- Enter directory
+cd my-first-repo
+
+- Initialize repository
+git init
+
+- Config name
+git config user.name "Alex"
+
+- Config email
+git config user.email "kuroluboff@gmail.com"
+
+- Stage file
+git add .gitignore
+
+- Commit file
+git commit -m "Add .gitignore"
+
+- Stage files
+git add README.md package.json
+
+- Commit files
+git commit -m "Add README.md package.json"
+
+- Commit history
+git log --oneline
+dfe4a28 (HEAD -> master) Add README.md package.json
+84a3e75 Add .gitignore

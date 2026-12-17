@@ -1,0 +1,176 @@
+- Rename file to get environment variables (if hasn't renamed yet)
+mv HIDDEN.env .env
+
+- Run containers
+docker compose -f docker-compose-mongo.yml up -d --build
+
+- Check containers
+docker-compose ps
+NAME                         IMAGE                               COMMAND                  SERVICE         CREATED          STATUS          PORTS
+docker-app-api-1             docker-app-api                      "docker-entrypoint.s…"   api             28 seconds ago   Up 23 seconds   0.0.0.0:3000->3000/tcp, [::]:3000->3000/tcp
+docker-app-mongo-express-1   mongo-express:1.0.2-20-alpine3.19   "/sbin/tini -- /dock…"   mongo-express   28 seconds ago   Up 25 seconds   0.0.0.0:8081->8081/tcp, [::]:8081->8081/tcp
+docker-app-mongodb-1         mongo:8.0                           "docker-entrypoint.s…"   mongodb         29 seconds ago   Up 26 seconds   0.0.0.0:27017->27017/tcp, [::]:27017->27017/tcp
+
+- Check network
+docker network ls
+NETWORK ID     NAME                      DRIVER    SCOPE
+2a6a9a0d98f0   bridge                    bridge    local
+651b4fb8464c   custom-subnet-net         bridge    local
+6f813ec8df34   docker-app_app-network    bridge    local
+5f2520e1d1b8   docker-app_backend-net    bridge    local
+515daa246a2c   docker-app_frontend-net   bridge    local
+ad5bb7f2014d   host                      host      local
+971067f107d0   none                      null      local
+
+- Inspect network
+docker network inspect custom-subnet-net
+[
+    {
+        "Name": "custom-subnet-net",
+        "Id": "651b4fb8464cbd572a66764debb98a04b45455d30c3274b51c2c3d017325ee07",
+        "Created": "2026-12-17T13:05:30.800707461Z",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv4": true,
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": null,
+            "Config": [
+                {
+                    "Subnet": "192.168.100.0/24",
+                    "Gateway": "192.168.100.1"
+                }
+            ]
+        },
+        "Internal": false,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Options": {
+            "com.docker.network.enable_ipv4": "true",
+            "com.docker.network.enable_ipv6": "false"
+        },
+        "Labels": {
+            "com.docker.compose.config-hash": "130464a103a47ce526effaa92d1ffd0c90f896dc32a42f681eeedd0039bb35d4",
+            "com.docker.compose.network": "custom-subnet-net",
+            "com.docker.compose.project": "docker-app",
+            "com.docker.compose.version": "5.8.1"
+        },
+        "Containers": {
+            "e2ac209535ba2733a8755393b1340b1269428fd133f07f9e256ab6c30ed061e4": {
+                "Name": "docker-app-api-1",
+                "EndpointID": "82effa26ca0d1c759fd5ae6fa9a6de1ad6f719622cd6b73a6726c2db3ab2ae61",
+                "MacAddress": "be:8d:5f:d9:ac:72",
+                "IPv4Address": "192.168.100.12/24",
+                "IPv6Address": ""
+            }
+        },
+        "Status": {
+            "IPAM": {
+                "Subnets": {
+                    "192.168.100.0/24": {
+                        "IPsInUse": 4,
+                        "DynamicIPsAvailable": 252
+                    }
+                }
+            }
+        }
+    }
+]
+
+- Show volumes
+docker volume ls
+DRIVER    VOLUME NAME
+local     a1e0235eaed1622071e1472066fcce2bfb9d205848bc90e6e58c542a0ee32d77
+local     c88d836aca626c7b1f7c63ba8f3c35707fbd36aec217f3e0e360e3559f5996f2
+local     docker-app_mongo_data
+
+- Show network topology
+curl http://localhost:3000/topology
+- CONTAINER IDENTITY & PORT
+CONTAINER: 8a0d2587bee6 [ID: 8a0d2587bee6] (LISTENING ON 0.0.0.0:3000)
+- ASSIGNED NETWORK INTERFACES (DYNAMIC)
+eth0 (subnet-192.168.100.0) -> 192.168.100.12 (netmask: 255.255.255.0)
+eth1 (subnet-172.28.0.0) -> 172.28.0.12 (netmask: 255.255.255.0)
+eth2 (subnet-172.18.0.0) -> 172.18.0.2 (netmask: 255.255.0.0)
+- SERVICE DISCOVERY VIA DOCKER DNS
+[DATABASE] mongodb (docker-app-mongodb-1.docker-app_app-network) -> 172.28.0.10:27017 (DB: task10db)
+[PEER] docker-app-mongo-express-1.docker-app_app-network -> 172.28.0.11
+- ACTIVE CONTAINER MOUNTS (FROM /PROC/MOUNTS)
+BIND MOUNT (HOST CODE): /app/src [fs: 9p, source: E:\134]
+TMPFS (IN-MEMORY): /app/tmp [fs: tmpfs, source: tmpfs]
+
+- Check data persistence before stop
+curl http://localhost:3000/db-test
+{"status":"connected","details":{"mongoClient":"mongodb://admin:password@mongodb:27017","mongoDb":"task10db","_id":"ping_counter","count":1}}
+
+- Remove container
+docker compose -f docker-compose-mongo.yml rm -sf mongodb
+[+] stop 1/1
+[+] remove 1/1
+ ✔ Container docker-app-mongodb-1 Removed
+
+- Run container
+docker compose -f docker-compose-mongo.yml up -d mongodb
+
+- Check data persistence after stop
+{"status":"connected","details":{"mongoClient":"mongodb://admin:password@mongodb:27017","mongoDb":"task10db","_id":"ping_counter","count":2}}
+
+- Run containers
+docker compose -f docker-compose-isolation.yml up -d --build
+
+- Check containers
+docker-compose ps
+NAME                         IMAGE                               COMMAND                  SERVICE         CREATED          STATUS          PORTS
+backend-test                 alpine:3.21                         "sleep 3600"             backend-test    46 seconds ago   Up 43 seconds   
+docker-app-api-1             docker-app-api                      "docker-entrypoint.s…"   api             19 minutes ago   Up 19 minutes   0.0.0.0:3000->3000/tcp, [::]:3000->3000/tcp
+docker-app-mongo-express-1   mongo-express:1.0.2-20-alpine3.19   "/sbin/tini -- /dock…"   mongo-express   19 minutes ago   Up 19 minutes   0.0.0.0:8081->8081/tcp, [::]:8081->8081/tcp
+docker-app-mongodb-1         mongo:8.0                           "docker-entrypoint.s…"   mongodb         11 minutes ago   Up 11 minutes   0.0.0.0:27017->27017/tcp, [::]:27017->27017/tcp
+frontend-test                alpine:3.21                         "sleep 3600"             frontend-test   46 seconds ago   Up 44 seconds  
+
+- Check connection
+docker exec frontend-test ping -c 2 backend-test
+ping: bad address 'backend-test'
+
+- Establish connection
+docker network connect docker-app_backend-net frontend-test
+
+- Check connection
+docker exec frontend-test ping -c 2 backend-test
+PING backend-test (172.18.0.3): 56 data bytes
+64 bytes from 172.18.0.3: seq=0 ttl=64 time=3.278 ms
+64 bytes from 172.18.0.3: seq=1 ttl=64 time=0.154 ms
+
+--- backend-test ping statistics ---
+2 packets transmitted, 2 packets received, 0% packet loss
+round-trip min/avg/max = 0.154/1.716/3.278 ms
+
+- Stop containers
+docker compose -f docker-compose-mongo.yml down
+[+] down 7/7
+ ✔ Container docker-app-mongo-express-1 Removed                                                                                                                                                                       0.7s
+ ✔ Container docker-app-api-1           Removed                                                                                                                                                                       4.0s
+ ✔ Container docker-app-mongodb-1       Removed                                                                                                                                                                       1.1s
+ ✔ Network custom-subnet-net            Removed                                                                                                                                                                       0.6s
+ ✔ Network docker-app_app-network       Removed                                                                                                                                                                       0.4s
+ ! Network docker-app_backend-net       Resource is still in use                                                                                                                                                      0.1s
+ ! Network docker-app_frontend-net      Resource is still in use
+
+- Stop containers
+docker compose -f docker-compose-isolation.yml down
+[+] down 2/2
+ ✔ Container frontend-test Removed                                                                                                                                                                                    3.8s
+ ✔ Container backend-test  Removed                                                                                                                                                                                    3.5s
+
+- Stop containers
+docker compose -f docker-compose-mongo.yml down
+[+] down 2/2
+ ✔ Network docker-app_frontend-net Removed                                                                                                                                                                            0.3s
+ ✔ Network docker-app_backend-net  Removed                                                                                                                                                                            0.5s
+
+- Clean memory
+docker system prune -a --volumes

@@ -1,0 +1,100 @@
+- Create and switch to branch
+git checkout -b feature/user-authentication
+
+- Stage file
+git add app/auth.js
+
+- Commit file
+git commit -m "Add auth.js"
+
+- Stage file
+git add package.json
+
+- Commit file
+git commit -m "Update package.json"
+
+- Stage file
+git add app/middleware.js
+
+- Commit file
+git commit -m "Add middleware.js"
+
+- Stage file
+git add app/middleware.js
+
+- Commit file
+git commit -m "fix typo"
+
+- Stage file
+git add app/index.test.js
+
+- Commit file
+git commit -m "Add index.test.js"
+
+- Commit history before
+git log --oneline -n 5
+2d2a858 (HEAD -> feature/user-authentication) Add index.test.js
+a35108b fix typo
+0751412 Add middleware.js
+e8f154b Update package.json
+e23fa67 Add auth.js
+
+- Interactive rebase in VScode
+git rebase -i HEAD~5
+
+- Commit history after
+git log --oneline -n 4
+b61a046 (HEAD -> feature/user-authentication) Add descriptively index.test.js
+ac6b5f7 Add middleware.js no typo
+e02945a Add descriptively auth.js
+0e7cf3b Update descriptively package.json
+
+- Copy branch
+git branch feature/user-authentication-copy
+
+- Switch to branch
+git checkout master
+
+- Stage file
+git add README.md
+
+- Commit file
+git commit -m "simulate other developer's work"
+
+- Switch to branch
+git checkout feature/user-authentication
+
+- Rebase branch
+git rebase master
+Successfully rebased and updated refs/heads/feature/user-authentication.
+
+- Switch to branch
+git checkout feature/user-authentication-copy
+
+- Merge branch
+git merge master --no-edit
+Merge made by the 'ort' strategy.
+ README.md | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+- Rebase commit history
+git log --oneline --graph -n 5 feature/user-authentication
+* 8087e62 (feature/user-authentication) Add descriptively index.test.js
+* e3ed54f Add middleware.js no typo
+* 1cc7c91 Add descriptively auth.js
+* 3b94b4a Update descriptively package.json
+* a36f864 (master) simulate other developer's work
+
+- Merge commit history
+git log --oneline --graph -n 6 feature/user-authentication-copy
+*   29578e7 (HEAD -> feature/user-authentication-copy) Merge branch 'master' into feature/user-authentication-copy
+|\  
+| * a36f864 (master) simulate other developer's work
+* | b61a046 Add descriptively index.test.js
+* | ac6b5f7 Add middleware.js no typo
+* | e02945a Add descriptively auth.js
+* | 0e7cf3b Update descriptively package.json
+|/  
+
+- dummy test pass
+git init

@@ -1,0 +1,23 @@
+services:
+    frontend-test:
+        image: alpine:3.21
+        container_name: frontend-test
+        command: sleep 3600
+        networks:
+            - frontend-net
+
+    backend-test:
+        image: alpine:3.21
+        container_name: backend-test
+        command: sleep 3600
+        networks:
+            - backend-net
+
+networks:
+    frontend-net:
+        name: docker-app_frontend-net
+        external: true
+
+    backend-net:
+        name: docker-app_backend-net
+        external: true

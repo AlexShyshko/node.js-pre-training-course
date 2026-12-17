@@ -1,0 +1,7 @@
+# pack-refs with: peeled fully-peeled sorted 
+5d11bb71f42927dd3e91659969af78001c539c86 refs/heads/feature/add-dependencies
+d22da2407f55e0e6bea632697c280436f9f825b7 refs/heads/feature/update-readme-v1
+e45d8a8b156e862e97e97df129407b3caf6dc26d refs/heads/feature/update-readme-v2
+8087e626c05ef9616f4e661f66f4a4929775a36b refs/heads/feature/user-authentication
+29578e75b5262da102923eb7ebce0b471d2f99c2 refs/heads/feature/user-authentication-copy
+a36f864c5cf9f24a97b9c4df38db84398f19da3d refs/heads/master

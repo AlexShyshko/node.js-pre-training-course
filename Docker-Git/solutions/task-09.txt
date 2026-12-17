@@ -1,0 +1,256 @@
+- Rename file to get environment variables (if hasn't renamed yet)
+mv HIDDEN.env .env
+
+- Pull image
+docker pull nginx:alpine
+
+- Pull image
+docker pull redis:7-alpine
+
+- Pull image
+docker pull node:24-alpine
+
+- Check images
+docker images
+IMAGE            ID             DISK USAGE   CONTENT SIZE   EXTRA
+nginx:alpine     25a0ee122bb0        103MB         29.7MB        
+node:24-alpine   deb5d6677935        244MB         63.2MB        
+redis:7-alpine   7f7d30b7fdd0       58.5MB         16.9MB        
+
+- Inspect image
+docker image inspect nginx:alpine
+
+- Inspect image
+docker image inspect redis:7-alpine
+
+- Inspect image
+docker image inspect node:24-alpine
+
+- Tag image
+docker tag nginx:alpine nginx-name:alpine-tag
+
+- Check image
+docker images nginx-name
+IMAGE                   ID             DISK USAGE   CONTENT SIZE   EXTRA
+nginx-name:alpine-tag   25a0ee122bb0        103MB         29.7MB        
+
+- Save image to file
+docker save -o nginx-name-alpine-tag.tar nginx-name:alpine-tag
+
+- Remove image
+docker rmi nginx-name:alpine-tag
+
+- Load image from file
+docker load -i nginx-name-alpine-tag.tar
+
+- Remove file
+rm nginx-name-alpine-tag.tar
+
+- Remove image
+docker rmi nginx-name:alpine-tag
+
+- Remove unused images
+docker image prune -f
+Total reclaimed space: 0B
+
+- Run container
+docker run -d -p 8080:80 nginx:alpine
+
+- Run container
+docker run -d --name redis-container --restart unless-stopped redis:7-alpine
+
+- Create container
+docker create -it --name node-container node:24-alpine
+
+- Run container
+docker start node-container
+
+- Execute command
+docker exec 8953b61f815cec6df514ea466773ab04e49b3a72fbcc193652a72c7086a96ce8 nginx -V
+
+- Execute command
+docker exec -it redis-container redis-cli ping
+
+- Execute command
+docker exec node-container node -v
+
+- Copy file to container
+docker cp src/host-file.txt node-container:/tmp/host-file.txt
+
+- Check file in container
+MSYS_NO_PATHCONV=1 docker exec node-container cat /tmp/host-file.txt
+
+- Check disk usage
+docker system df
+TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+Images          3         3         406MB     0B (0%)
+Containers      3         3         102.4kB   0B (0%)
+Local Volumes   1         1         0B        0B
+Build Cache     0         0         0B        0B
+
+- Monitor resources
+docker stats --no-stream
+CONTAINER ID   NAME                CPU %     MEM USAGE / LIMIT     MEM %     NET I/O         BLOCK I/O     PIDS
+562ddbed9d62   node-container      0.00%     29.44MiB / 3.431GiB   0.84%     872B / 126B     103MB / 0B    11
+625bc67fa13b   redis-container     1.30%     5.211MiB / 3.431GiB   0.15%     1.17kB / 126B   31.6MB / 0B   6
+8953b61f815c   quizzical_pasteur   0.00%     5.227MiB / 3.431GiB   0.15%     1.59kB / 126B   0B / 12.3kB   5
+
+- View logs
+docker logs -t 8953b61f815cec6df514ea466773ab04e49b3a72fbcc193652a72c7086a96ce8
+2026-12-16T20:59:08.854067179Z /docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration
+2026-12-16T20:59:08.854190566Z /docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/
+2026-12-16T20:59:08.857650590Z /docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh
+2026-12-16T20:59:08.890314346Z 10-listen-on-ipv6-by-default.sh: info: Getting the checksum of /etc/nginx/conf.d/default.conf
+2026-12-16T20:59:08.929010848Z 10-listen-on-ipv6-by-default.sh: info: Enabled listen on IPv6 in /etc/nginx/conf.d/default.conf
+2026-12-16T20:59:08.929566987Z /docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh
+2026-12-16T20:59:08.929614182Z /docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh
+2026-12-16T20:59:08.942831648Z /docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh
+2026-12-16T20:59:08.948027984Z /docker-entrypoint.sh: Configuration complete; ready for start up
+2026-12-16T20:59:08.969381268Z 2026/12/16 20:59:08 [notice] 1#1: using the "epoll" event method
+2026-12-16T20:59:08.969417764Z 2026/12/16 20:59:08 [notice] 1#1: nginx/1.31.11
+2026-12-16T20:59:08.969448960Z 2026/12/16 20:59:08 [notice] 1#1: built by gcc 15.2.0 (Alpine 15.2.0) 
+2026-12-16T20:59:08.969455060Z 2026/12/16 20:59:08 [notice] 1#1: OS: Linux 6.18.40.1-microsoft-standard-WSL2
+2026-12-16T20:59:08.969459159Z 2026/12/16 20:59:08 [notice] 1#1: getrlimit(RLIMIT_NOFILE): 1048576:1048576
+2026-12-16T20:59:08.970357762Z 2026/12/16 20:59:08 [notice] 1#1: start worker processes
+2026-12-16T20:59:08.970691825Z 2026/12/16 20:59:08 [notice] 1#1: start worker process 29
+2026-12-16T20:59:08.972111371Z 2026/12/16 20:59:08 [notice] 1#1: start worker process 30
+2026-12-16T20:59:08.972139368Z 2026/12/16 20:59:08 [notice] 1#1: start worker process 31
+2026-12-16T20:59:08.973556215Z 2026/12/16 20:59:08 [notice] 1#1: start worker process 32
+
+- View logs
+docker logs -t redis-container
+2026-12-16T21:00:11.132898678Z 1:C 16 Dec 2026 21:00:11.132 * oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+2026-12-16T21:00:11.132995368Z 1:C 16 Dec 2026 21:00:11.132 * Redis version=7.4.12, bits=64, commit=00000000, modified=0, pid=1, just started
+2026-12-16T21:00:11.133001667Z 1:C 16 Dec 2026 21:00:11.132 # Warning: no config file specified, using the default config. In order to specify a config file use redis-server /path/to/redis.conf
+2026-12-16T21:00:11.134424109Z 1:M 16 Dec 2026 21:00:11.133 * monotonic clock: POSIX clock_gettime
+2026-12-16T21:00:11.138009812Z 1:M 16 Dec 2026 21:00:11.137 * Running mode=standalone, port=6379.
+2026-12-16T21:00:11.139254675Z 1:M 16 Dec 2026 21:00:11.138 * Server initialized
+2026-12-16T21:00:11.139288571Z 1:M 16 Dec 2026 21:00:11.139 * Ready to accept connections tcp
+
+- View logs
+docker logs -t node-container
+2026-12-16T21:09:31.410412261Z Welcome to Node.js v24.24.0.
+2026-12-16T21:09:31.410524452Z Type ".help" for more information.
+
+- Inspect container
+docker inspect --format='{{json .Mounts}}' redis-container | node.exe -e "console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0, 'utf8')), null, '\t'))"
+[
+        {
+                "Type": "volume",
+                "Name": "c5e67530e939f3a8a7654e1bdbd004b0ab8712e847efb6f6335132a53c4ccce9",
+                "Source": "/var/lib/docker/volumes/c5e67530e939f3a8a7654e1bdbd004b0ab8712e847efb6f6335132a53c4ccce9/_data",
+                "Destination": "/data",
+                "Driver": "local",
+                "Mode": "",
+                "RW": true,
+                "Propagation": ""
+        }
+]
+
+- Inspect container
+docker inspect --format='{{json .Config}}' redis-container | node.exe -e "console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(0, 'utf8')), null, '\t'))"
+{
+        "Hostname": "625bc67fa13b",
+        "Domainname": "",
+        "User": "",
+        "AttachStdin": false,
+        "AttachStdout": false,
+        "AttachStderr": false,
+        "ExposedPorts": {
+                "6379/tcp": {}
+        },
+        "Tty": false,
+        "OpenStdin": false,
+        "StdinOnce": false,
+        "Env": [
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "REDIS_VERSION=7.4.12"
+        ],
+        "Cmd": [
+                "redis-server"
+        ],
+        "Image": "redis:7-alpine",
+        "Volumes": {
+                "/data": {}
+        },
+        "WorkingDir": "/data",
+        "Entrypoint": [
+                "docker-entrypoint.sh"
+        ],
+        "Labels": {}
+}
+
+- Create volume
+docker volume create created-volume
+
+- Show volumes
+docker volume ls
+DRIVER    VOLUME NAME
+local     c5e67530e939f3a8a7654e1bdbd004b0ab8712e847efb6f6335132a53c4ccce9
+local     created-volume
+
+
+- Create network
+docker network create app-net
+
+- Connect network
+docker network connect app-net 8953b61f815cec6df514ea466773ab04e49b3a72fbcc193652a72c7086a96ce8
+
+- Connect network
+docker network connect app-net redis-container
+
+- Check network
+docker exec 8953b61f815cec6df514ea466773ab04e49b3a72fbcc193652a72c7086a96ce8 ping -c 2 redis-container
+PING redis-container (172.18.0.3): 56 data bytes
+64 bytes from 172.18.0.3: seq=0 ttl=64 time=2.467 ms
+64 bytes from 172.18.0.3: seq=1 ttl=64 time=0.135 ms
+
+--- redis-container ping statistics ---
+2 packets transmitted, 2 packets received, 0% packet loss
+round-trip min/avg/max = 0.135/1.301/2.467 ms
+
+- Stop containers
+docker stop $(docker ps -q)
+562ddbed9d62
+625bc67fa13b
+8953b61f815c
+
+- Remove containers and networks
+docker system prune -f
+Deleted Containers:
+562ddbed9d629c1d270e2cea83917d55d76132f55cb97112104501d0f7f4896d
+625bc67fa13b145af3a88060557d81982903c42164f874fbc2464f68f3113498
+8953b61f815cec6df514ea466773ab04e49b3a72fbcc193652a72c7086a96ce8
+
+Deleted Networks:
+app-net
+
+Total reclaimed space: 98.3kB
+
+- Remove volumes
+docker volume prune -af
+Deleted Volumes:
+c5e67530e939f3a8a7654e1bdbd004b0ab8712e847efb6f6335132a53c4ccce9
+created-volume
+
+Total reclaimed space: 89B
+
+- Remove images
+docker rmi nginx:alpine redis:7-alpine node:24-alpine
+Untagged: nginx:alpine
+Deleted: sha256:25a0ee122bb000ec1286aa01f6dd34c8e01fb1a2c730e723398c513093cdc2c8
+Untagged: redis:7-alpine
+Deleted: sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
+Untagged: node:24-alpine
+Deleted: sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
+
+- Check disk usage
+docker system df
+TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+Images          0         0         0B        0B
+Containers      0         0         0B        0B
+Local Volumes   0         0         0B        0B
+Build Cache     0         0         0B        0B
+
+- dummy test pass
+git merge

@@ -1,0 +1,27 @@
+{
+    "name": "docker-app",
+    "version": "1.0.0",
+    "description": "Application for Tasks 03, 05, 07, 09, 10",
+    "type": "module",
+    "main": "dist/src/index.js",
+    "scripts": {
+        "build": "tsc",
+        "start:task3": "node --env-file=.env app.js",
+        "start:task5": "node --env-file=.env dist/src/index.js",
+        "start:task7": "node --env-file=.env dist/src/index.js",
+        "start:task10": "node --env-file=.env dist/src/index.js",
+        "start": "node --env-file=.env dist/src/index.js"
+    },
+    "engines": {
+        "node": "24.x"
+    },
+    "dependencies": {
+        "express": "^5.3.0",
+        "mongodb": "^7.10.1"
+    },
+    "devDependencies": {
+        "@types/express": "^5.0.6",
+        "@types/node": "^26.6.12",
+        "typescript": "^7.0.2"
+    }
+}

@@ -1,0 +1,112 @@
+- Clone repository
+git clone --bare . company-repo.git
+
+- Clone repository
+git clone --bare . fork-repo.git
+
+- Add origin
+git remote add origin ./fork-repo.git
+
+- Add upstream
+git remote add upstream ./company-repo.git
+
+- Create tracking
+git fetch --all
+Fetching origin
+From ./fork-repo
+ * [new branch]      feature/add-dependencies -> origin/feature/add-dependencies
+ * [new branch]      feature/update-readme-v1 -> origin/feature/update-readme-v1
+ * [new branch]      feature/update-readme-v2 -> origin/feature/update-readme-v2
+ * [new branch]      feature/user-authentication -> origin/feature/user-authentication
+ * [new branch]      feature/user-authentication-copy -> origin/feature/user-authentication-copy
+ * [new branch]      master     -> origin/master
+Fetching upstream
+From ./company-repo
+ * [new branch]      feature/add-dependencies -> upstream/feature/add-dependencies
+ * [new branch]      feature/update-readme-v1 -> upstream/feature/update-readme-v1
+ * [new branch]      feature/update-readme-v2 -> upstream/feature/update-readme-v2
+ * [new branch]      feature/user-authentication -> upstream/feature/user-authentication
+ * [new branch]      feature/user-authentication-copy -> upstream/feature/user-authentication-copy
+ * [new branch]      master     -> upstream/master
+
+- Verify remotes
+git remote -v
+origin  ./fork-repo.git (fetch)
+origin  ./fork-repo.git (push)
+upstream        ./company-repo.git (fetch)
+upstream        ./company-repo.git (push)
+
+- Create and switch to branch
+git checkout -b feature/new-functionality
+
+- Stage file
+git add app/index.js
+
+- Commit file
+git commit -m "Add reminder"
+
+- Stage file
+git add app/index.js
+
+- Commit file
+git commit -m "Add more reminder"
+
+- Push changes
+git push -u origin feature/new-functionality
+
+- Stage files
+git add app/index.js package.json
+
+- Commit files
+git commit -m "Delete redundant reminder later"
+
+- Push changes
+git push
+
+- Interactive rebase in VScode
+git rebase -i HEAD~3
+
+- Push updated branch
+git push --force-with-lease
+
+- Switch to branch
+git checkout master
+
+- Simulate PR
+git merge feature/new-functionality --no-ff -m "Merge pull request #1 from fork-repo feature/new-functionality"
+
+- Push changes to main
+git push upstream master
+
+- Get latest changes
+git fetch upstream
+
+- Merge branch
+git merge upstream/master
+Already up to date.
+
+- Push changes to fork
+git push origin master
+
+- Delete merged branch
+git branch -d feature/new-functionality
+
+- Delete merged branch
+git push origin --delete feature/new-functionality
+
+- Merge commit history
+git log --oneline --graph
+*   37e66ae (HEAD -> master, upstream/master, upstream/HEAD, origin/master, origin/HEAD) Merge pull request #1 from fork-repo feature/new-functionality
+|\  
+| * 50976b3 Delete redundant reminder later
+| * 77bf14d Add reminder
+|/  
+* a36f864 simulate other developer's work
+*   c17721a Merge README.md v1 + v2
+|\  
+| * e45d8a8 (upstream/feature/update-readme-v2, origin/feature/update-readme-v2, feature/update-readme-v2) Update README.md v2
+* | d22da24 (upstream/feature/update-readme-v1, origin/feature/update-readme-v1, feature/update-readme-v1) Update README.md v1
+|/  
+* 9b20aa2 Add scripts
+* dfe4a28 Add README.md package.json
+* 84a3e75 Add .gitignore

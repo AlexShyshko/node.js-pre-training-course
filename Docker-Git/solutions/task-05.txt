@@ -1,0 +1,61 @@
+- Rename file to get environment variables (if hasn't renamed yet)
+mv HIDDEN.env .env
+
+- Build single-stage image
+docker build -f single.Dockerfile -t docker-app:single .
+
+- Build multi-stage image
+docker build -f multi.Dockerfile -t docker-app:multi .
+
+- Check images
+docker images docker-app
+IMAGE               ID             DISK USAGE   CONTENT SIZE   EXTRA
+docker-app:multi    7560fb39700a        249MB         63.5MB        
+docker-app:single   6238dca4101d       1.71GB          434MB  
+
+- Run single-stage container
+docker run -d -p 3000:3000 --name docker-app-single-stage docker-app:single
+
+- Check single-stage container
+docker ps
+CONTAINER ID   IMAGE               COMMAND                  CREATED         STATUS         PORTS                                         NAMES
+593ddc4b14b7   docker-app:single   "docker-entrypoint.s…"   2 minutes ago   Up 2 minutes   0.0.0.0:3000->3000/tcp, [::]:3000->3000/tcp   docker-app-single-stage
+
+- Check single-stage container response
+curl http://localhost:3000
+Single-stage TypeScript Docker
+
+- Check single-stage container logs
+docker logs docker-app-single-stage
+Server running at http://0.0.0.0:3000
+
+- Stop single-stage container
+docker stop docker-app-single-stage
+
+- Remove single-stage container
+docker rm docker-app-single-stage
+
+- Run multi-stage container
+docker run -d -p 3000:3000 --name docker-app-multi-stage docker-app:multi
+
+- Check multi-stage container
+docker ps
+CONTAINER ID   IMAGE              COMMAND                  CREATED          STATUS          PORTS                                         NAMES
+a593b3b3804d   docker-app:multi   "docker-entrypoint.s…"   12 seconds ago   Up 12 seconds   0.0.0.0:3000->3000/tcp, [::]:3000->3000/tcp   docker-app-multi-stage
+
+- Check multi-stage container response
+curl http://localhost:3000
+Multi-stage TypeScript Docker
+
+- Check multi-stage container logs
+docker logs docker-app-multi-stage
+Server running at http://0.0.0.0:3000
+
+- Stop multi-stage container
+docker stop docker-app-multi-stage
+
+- Remove multi-stage container
+docker rm docker-app-multi-stage
+
+- Clean memory
+docker system prune -a --volumes
